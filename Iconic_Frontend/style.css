@@ -459,12 +459,6 @@ text-align: center;
     animation: input_line 1s forwards;
 }
 
-.label {
-    font-size: 2vh;
-    font-weight: bold;
-    position: relative;
-}
-
 #textarea_maxLength{
    position: absolute;
     right: 8px;
@@ -473,6 +467,14 @@ text-align: center;
     color: rgb(105,95,95);
 
 }
+
+.label {
+    font-size: 2vh;
+    font-weight: bold;
+    position: relative;
+}
+
+
 
 
 

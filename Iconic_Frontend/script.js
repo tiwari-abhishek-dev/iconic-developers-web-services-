@@ -1,3 +1,5 @@
+console.log("axios= ", typeof axios);
+
 const textarea=document.getElementById("textarea");
 const count=document.getElementById("count");
 const maxLength=textarea.maxLength;
@@ -29,43 +31,76 @@ other_services.addEventListener("change",function(){
 
 // js for receiving inputs from contact section
 const contact_form=document.getElementById("contact_form");
-contact_form.addEventListener("submit",function(event){
+const sendMessageBtn=document.getElementById("submit");
+const formMessage=document.getElementById("formMessage");
+contact_form.addEventListener("submit", async function(event){
     event.preventDefault();
    const name=document.getElementById("name").value.trim();
    const email=document.getElementById("email").value.trim();
    const phone_no=document.getElementById("phone_number").value.trim();
    const city=document.getElementById("city").value.trim();
-   const otherService_input= document.getElementById("otherService_input").value.trim();
+   const OtherService_enquiry= document.getElementById("otherService_input").value.trim();
+   const Client_message=textarea.value.trim();
    
    if(name==="")
    {
-    alert("Please enter your name");
+    formMessage.textContent="Please enter your name!!";
     return;
    }
    if(email==="")
    {
-    alert("Please enter your email");
+    formMessage.textContent="Please enter your email!!";
     return;
    }
    if(phone_no==="")
     {
-        alert("Please enter your Phone Number");
+        formMessage.textContent="Please enter your name!!";
         return;
     }
     if(city==="")
     {
-        alert("Please enter you city");
+        formMessage.textContent="Please enter your name!!";
         return;
     }
 
     if(other_services.checked){
          if(otherService_input==="")
     {
-        alert("Please enter You wants Services");
+        formMessage.textContent="Please describe your other service enquiry!!";
         return;
     }
     }
     
     const formData=new FormData(this);
     const selected=formData.getAll("enquiry");
+
+    // json data for requesting 
+    const Contact_data={
+        name:name,
+        email:email,
+        city:city,
+        phone_no:phone_no,
+        checkbox_selected:selected,
+        otherService_enquiry:OtherService_enquiry,
+        client_message:Client_message
+
+    };
+
+    try{
+        sendMessageBtn.textContent.disabled=true;
+        sendMessageBtn.textContent="Sending....";
+
+        const response=await axios.post("http://localhost:9595/api/contact",Contact_data);
+        formMessage.textContent=response.data;
+        contact_form.reset();
+
+
+    }catch(error){
+        console.error(error);
+        formMessage.textContent="Unable to send message.Please try again."
+    }finally{
+        sendMessageBtn.disabled=false;
+        sendMessageBtn.textContent="Submit";
+    }
+    
 });

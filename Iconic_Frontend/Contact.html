@@ -92,7 +92,7 @@ Have a project in mind? We'd love to hear from you. Contact our team for a free 
         <label for="phone_number" class="label">Your Phone Number*</label><br>
         <input type="tel" name="client_number" class="input" id="phone_number" pattern="[0-9]{10}" required ><br><br>
         <label for="email" class="label">Your Email*</label><br>
-        <input type="email" name="client_email" class="input" id="email" pattern="^[A-Za-z0-9._%+-#$&*]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$" required><br><br>
+        <input type="email" name="client_email" class="input" id="email"  required><br><br>
         <label for="city" class="label">Your City*</label><br>
         <input type="text" name="client_city" class="input" id="city" pattern="^[A-Za-z ]+$" required><br><br>
         <label for="enquiry" class="label">Enquiring For</label><br><br>
@@ -131,7 +131,10 @@ Have a project in mind? We'd love to hear from you. Contact our team for a free 
             <textarea id="textarea" class="input" maxlength="500" style="resize: none;" ></textarea>
             <span id="textarea_maxLength"><span id="count">0</span>/500</span>
         </div><br>
+
+        
         <button type="submit" class="submit" id="submit">Submit</button><br>
+        <p style="text-align: center; color: red;" id="formMessage"></p>
     </form>
     </div>
 
@@ -167,7 +170,7 @@ Have a project in mind? We'd love to hear from you. Contact our team for a free 
 
             <h3>Quick Links</h3>
 
-            <a href="#">Home</a>
+            <a href="index.html">Home</a>
             <a href="#">Services</a>
             <a href="#">About Us</a>
             <a href="#">Portfolio</a>
@@ -208,8 +211,12 @@ Have a project in mind? We'd love to hear from you. Contact our team for a free 
     </div>
 
 </footer>
-    
-        
-<script src="script.js"></script>
+
+<!-- <script defer src="https://cdn.jsdelivr.net/npm/axiox/dist/axios.min.js"></script> -->
+ <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.9/axios.min.js"></script> -->
+  <!-- <script src="https://jsdelivr.net"></script> -->
+   <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+<script defer src="script.js"></script>
 </body>
 </html>
