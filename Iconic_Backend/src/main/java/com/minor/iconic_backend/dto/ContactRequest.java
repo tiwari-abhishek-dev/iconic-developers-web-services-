@@ -2,6 +2,7 @@ package com.minor.iconic_backend.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import java.util.List;
 public class ContactRequest{
     @NotBlank(message="Name is required")
@@ -17,16 +18,18 @@ public class ContactRequest{
      private String city;
 
      @NotBlank(message="Please enter your phone no")
-     @Size(max=10,message="Phone number must be contain 10 digit")
+      @Pattern( regexp = "^[0-9]{10}$", message = "Phone number must contain exactly 10 digits")
+     
      private String phone_no;
 
      @Size(max=4,message="You can select maximum 4 services")
      List< @NotBlank(message="Please select service") String> SelectedEnquiry;
 
-     @NotBlank(message="Please enter you wants Other Service")
+     
      @Size(max=20,message="Service is too long")
      private String otherService_enquiry;
 
+      @NotBlank(message="Please enter your message")
      @Size(max=500,message="Message cannot exceed 500 characters")
      private String client_message;
 
@@ -75,13 +78,13 @@ public class ContactRequest{
         return client_message;
      }
 
-
-     public List<String> getSelectedEnquiry(){
-        return SelectedEnquiry;
-     }
      public void setSelectedEnquiry(List<String> SelectedEnquiry){
         this.SelectedEnquiry=SelectedEnquiry;
      }
+     public List<String> getSelectedEnquiry(){
+        return SelectedEnquiry;
+     }
+     
 
 
      

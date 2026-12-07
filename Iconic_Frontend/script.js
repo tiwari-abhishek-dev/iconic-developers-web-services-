@@ -33,8 +33,11 @@ other_services.addEventListener("change",function(){
 const contact_form=document.getElementById("contact_form");
 const sendMessageBtn=document.getElementById("submit");
 const formMessage=document.getElementById("formMessage");
+
+
 contact_form.addEventListener("submit", async function(event){
     event.preventDefault();
+
    const name=document.getElementById("name").value.trim();
    const email=document.getElementById("email").value.trim();
    const phone_no=document.getElementById("phone_number").value.trim();
@@ -44,63 +47,92 @@ contact_form.addEventListener("submit", async function(event){
    
    if(name==="")
    {
-    formMessage.textContent="Please enter your name!!";
+    alert("Please enter your name!!");
     return;
    }
    if(email==="")
    {
-    formMessage.textContent="Please enter your email!!";
+    alert("Please enter your email!!");
     return;
    }
    if(phone_no==="")
     {
-        formMessage.textContent="Please enter your name!!";
+        alert("Please enter your phone number!!");
         return;
     }
     if(city==="")
     {
-        formMessage.textContent="Please enter your name!!";
+        alert("Please enter your city name!!");
+        return;
+    }
+    if(Client_message==="")
+    {
+        alert("Please enter you wants to tell us through message..");
         return;
     }
 
-    if(other_services.checked){
-         if(otherService_input==="")
-    {
-        formMessage.textContent="Please describe your other service enquiry!!";
-        return;
-    }
-    }
-    
     const formData=new FormData(this);
     const selected=formData.getAll("enquiry");
 
+    if(selected.length=== 0)
+    {
+        alert("Please select at least one Enquiry for!!");
+    }
+
+    
+    if(other_services.checked && OtherService_enquiry===""){
+        alert("Please describe your other service enquiry!!");
+        return;
+    }
+    
+    
+    
     // json data for requesting 
     const Contact_data={
         name:name,
         email:email,
         city:city,
         phone_no:phone_no,
-        checkbox_selected:selected,
-        otherService_enquiry:OtherService_enquiry,
+        SelectedEnquiry:selected,
+        otherService_enquiry:other_services.checked?OtherService_enquiry:null,
         client_message:Client_message
 
     };
+    
+    //function for show message in dashboard success of failed
+    function showMessage(message,type){
+        let messageTimer;
+        clearTimeout(messageTimer);
 
+        formMessage.textContent=message;
+
+        formMessage.className=type;
+        messageTimer= setTimeout(()=> {
+            formMessage.textContent="";
+        },5000);
+    }
+
+    //try for sending request to backend through axios
     try{
         sendMessageBtn.textContent.disabled=true;
         sendMessageBtn.textContent="Sending....";
+       
 
         const response=await axios.post("http://localhost:9595/api/contact",Contact_data);
-        formMessage.textContent=response.data;
+        
+        showMessage(response.data.message,"success");
+       
         contact_form.reset();
 
 
     }catch(error){
         console.error(error);
-        formMessage.textContent="Unable to send message.Please try again."
+        showMessage("Unable to send message.Please try again!","error");
+        
     }finally{
         sendMessageBtn.disabled=false;
         sendMessageBtn.textContent="Submit";
+        
     }
     
 });
